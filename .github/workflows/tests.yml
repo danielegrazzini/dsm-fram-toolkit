@@ -11,18 +11,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: '20'
+          node-version: '24'
 
       - name: B-E engine module identical to the simulator
         run: node tests/be_engine_equivalence.js
 
       - name: B-E replication of published UCAV results
         run: node tests/be_published_replication.js
+
+      - name: FEBS engine module identical to the simulator
+        run: node tests/febs_engine_equivalence.js
 
       - name: FEBS to B-E reduction equivalence
         run: node tests/febs_be_reduction_equivalence.js
@@ -41,10 +44,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.12'
 
