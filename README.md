@@ -58,10 +58,12 @@ dsm-fram-toolkit/
 ├── docs/
 │   └── json-format.md                       # Specification of the shared JSON format
 ├── engine/
-│   └── be_engine.js                         # B-E computation engine as a standalone module
+│   ├── be_engine.js                         # B-E computation engine as a standalone module
+│   └── febs_engine.js                       # FEBS computation engine (norm, threshold, probability, IRR)
 ├── tests/
 │   ├── be_engine_equivalence.js             # Engine module identical to the B-E Simulator
 │   ├── be_published_replication.js          # B-E replication of published UCAV baseline (Table V)
+│   ├── febs_engine_equivalence.js           # Engine module identical to the FEBS Simulator
 │   ├── febs_be_reduction_equivalence.js     # FEBS->B-E reduction on the UCAV case
 │   ├── frameq_sigma_regression.js           # FRAME-Q variability-handling regression suite
 │   ├── validate_json.js                     # Validator for the shared JSON format
@@ -176,7 +178,7 @@ The proof establishes that FEBS **extends** the Browning-Eppinger model — cont
 
 ## Verification
 
-The toolkit ships verification scripts under `tests/`: five Node scripts with no dependencies and one Python script that requires NumPy.
+The toolkit ships verification scripts under `tests/`: six Node scripts with no dependencies and one Python script that requires NumPy.
 
 `tests/sobol_saltelli_verification.py` benchmarks the FRAME-Q Saltelli estimator against the Ishigami function, whose Sobol' indices are known analytically.
 
@@ -201,6 +203,7 @@ The Node scripts (no dependencies) verify the B-E and FEBS engines directly:
 ```
 node tests/be_engine_equivalence.js            # the engine module computes exactly what the B-E Simulator computes
 node tests/be_published_replication.js        # replicates the published UCAV baseline (Table V)
+node tests/febs_engine_equivalence.js          # the engine module computes exactly what the FEBS Simulator computes
 node tests/febs_be_reduction_equivalence.js    # verifies the FEBS->B-E reduction to machine precision
 node tests/frameq_sigma_regression.js          # FRAME-Q variability-handling regression
 node tests/validate_json.js                    # checks data/*.json against the shared JSON format
@@ -210,9 +213,9 @@ The Ishigami x3 variable (S3 = 0.000, T3 = 0.244) is the canonical mathematical 
 
 ---
 
-## Using the Engine from Code
+## Using the Engines from Code
 
-The B-E computation engine is also available as a standalone module, `engine/be_engine.js`, which runs in Node.js and in the browser without dependencies. It is a faithful transcription of the simulator's own code; `tests/be_engine_equivalence.js` feeds the module and the code inside `DSM_B-E_Simulator_v7.2.1.html` the same seeded random sequence and checks that every result is identical. The simulator itself stays a single self-contained HTML file.
+The B-E and FEBS computation engines are also available as standalone modules, `engine/be_engine.js` and `engine/febs_engine.js`, which run in Node.js and in the browser without dependencies. They are faithful transcriptions of the simulators' own code: `tests/be_engine_equivalence.js` and `tests/febs_engine_equivalence.js` feed each module and the code inside the corresponding HTML file the same seeded random sequence and check that every result is identical. The simulators themselves stay single self-contained HTML files.
 
 ```js
 const BE = require('./engine/be_engine.js');
@@ -223,6 +226,17 @@ const { ES, EC, sS, sC } = BE.summary(res.S, res.C);
 ```
 
 `acts` are objects `{bs, ms, ws, bc, mc, wc, ic}` (duration and cost triples, learning-curve factor); `prob[i][j]` and `imp[i][j]` are the rework probability and impact of activity *i* caused by activity *j*. See `tests/be_published_replication.js` for a complete example on the UCAV case.
+
+```js
+const FEBS = require('./engine/febs_engine.js');
+const model = FEBS.modelFromJSON(require('./data/UCAV_FEBS_full_v1.json'));  // same import as the simulator
+const out = FEBS.simulate(model, { p: 25, beta: 1.5, pbase: 0.5, runs: 1000,
+                                   rng: BE.seededRng(42) });
+// out.S, out.C: durations and costs; out.IRR: IRR index per activity;
+// out.febs: norms, threshold theta, S and P of every coupling
+```
+
+In the browser, load `be_engine.js` before `febs_engine.js`; they define the globals `BEEngine` and `FEBSEngine`.
 
 ---
 

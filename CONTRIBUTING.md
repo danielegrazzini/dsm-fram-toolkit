@@ -60,7 +60,8 @@ versions*). To keep that link verifiable:
   accordingly;
 - the engine modules in `engine/` are transcriptions of the simulators'
   computation code: a change to the computation must be made in both, and the
-  equivalence test (e.g. `tests/be_engine_equivalence.js`) must keep passing.
+  equivalence tests (`tests/be_engine_equivalence.js`, `tests/febs_engine_equivalence.js`)
+  must keep passing.
 
 ## Governance
 

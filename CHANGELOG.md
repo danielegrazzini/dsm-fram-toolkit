@@ -7,6 +7,13 @@ Entries are ordered newest first.
 
 ## [Unreleased]
 ### Added
+- `engine/febs_engine.js`: the FEBS computation engine (FEBS pipeline — weighted norm, dormancy threshold,
+  resonance exponent, probabilities —, work policy, single run with second-order propagation, IRR index,
+  Monte Carlo loop of runSim, JSON import) as a standalone module; it reuses the distribution helpers of
+  `engine/be_engine.js`, byte-identical in the two simulators.
+- `tests/febs_engine_equivalence.js`: checks that the module computes exactly what the FEBS Simulator
+  computes — helpers, JSON import, the FEBS pipeline on 252 settings, single runs, IRR and whole campaigns
+  give identical results with the same seed — plus a negative control; it prints no study result. Runs in CI.
 - `engine/be_engine.js`: the B-E computation engine (math core and Monte Carlo sampling loop of the B-E
   Simulator) as a standalone module for Node.js and the browser, with the random generator and the
   rework-radius switch as parameters, and a seeded generator for reproducible runs.
@@ -14,6 +21,12 @@ Entries are ordered newest first.
   helpers, Latin hypercube sampling, single runs and whole campaigns in every sampling mode give
   identical results with the same seed — plus a negative control; runs in CI.
 ### Changed
+- `tests/febs_be_reduction_equivalence.js` now uses the two engine modules and the UCAV data in `data/`
+  instead of extracting code and data from the HTML files.
+- CI: GitHub Actions components updated to their Node.js 24 versions (`checkout`, `setup-node`,
+  `setup-python`, `upload-artifact` v7) and the Node.js tests run on Node.js 24, replacing the deprecated
+  Node.js 20.
+- The FEBS Simulator file is unchanged (v6.0.2, same SHA-256).
 - `tests/be_published_replication.js` now uses the engine module and reads the UCAV case from
   `data/UCAV_source_verified_S12.json` instead of extracting code and data from the HTML file.
 - The B-E Simulator file is unchanged (v7.2.1, same SHA-256): it remains a single self-contained HTML file.
