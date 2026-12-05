@@ -7,6 +7,13 @@ Entries are ordered newest first.
 
 ## [Unreleased]
 ### Added
+- `tests/febs_pipeline_unit.js`: 27 unit tests of mathematical properties of the FEBS pipeline (weighted
+  norm, dormancy threshold including exact ties, resonance exponent, normalisation), of the single run and
+  of the IRR index, on small models built for the purpose — no case-study data.
+- `tests/sobol_saltelli_convergence.py`: checks with 200 replications per sample size (Ne = 256…4096) that
+  the error of the FRAME-Q Sobol-Saltelli estimator decreases at the Monte Carlo rate 1/sqrt(Ne); the
+  criterion was fixed before the first run. It uses the estimator of `sobol_saltelli_verification.py`
+  directly, without copying it. Both tests run in CI.
 - `engine/febs_engine.js`: the FEBS computation engine (FEBS pipeline — weighted norm, dormancy threshold,
   resonance exponent, probabilities —, work policy, single run with second-order propagation, IRR index,
   Monte Carlo loop of runSim, JSON import) as a standalone module; it reuses the distribution helpers of

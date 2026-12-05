@@ -64,10 +64,12 @@ dsm-fram-toolkit/
 │   ├── be_engine_equivalence.js             # Engine module identical to the B-E Simulator
 │   ├── be_published_replication.js          # B-E replication of published UCAV baseline (Table V)
 │   ├── febs_engine_equivalence.js           # Engine module identical to the FEBS Simulator
+│   ├── febs_pipeline_unit.js                # Mathematical properties of the FEBS pipeline and IRR
 │   ├── febs_be_reduction_equivalence.js     # FEBS->B-E reduction on the UCAV case
 │   ├── frameq_sigma_regression.js           # FRAME-Q variability-handling regression suite
 │   ├── validate_json.js                     # Validator for the shared JSON format
-│   └── sobol_saltelli_verification.py       # FRAME-Q Saltelli estimator vs Ishigami function
+│   ├── sobol_saltelli_verification.py       # FRAME-Q Saltelli estimator vs Ishigami function
+│   └── sobol_saltelli_convergence.py        # Convergence rate of the estimator (1/sqrt(Ne))
 ├── CHANGELOG.md
 ├── CITATION.cff                             # Citation metadata
 ├── CODE_OF_CONDUCT.md                       # Contributor Covenant 2.0
@@ -178,15 +180,16 @@ The proof establishes that FEBS **extends** the Browning-Eppinger model — cont
 
 ## Verification
 
-The toolkit ships verification scripts under `tests/`: six Node scripts with no dependencies and one Python script that requires NumPy.
+The toolkit ships verification scripts under `tests/`: seven Node scripts with no dependencies and two Python scripts that require NumPy.
 
-`tests/sobol_saltelli_verification.py` benchmarks the FRAME-Q Saltelli estimator against the Ishigami function, whose Sobol' indices are known analytically.
+`tests/sobol_saltelli_verification.py` benchmarks the FRAME-Q Saltelli estimator against the Ishigami function, whose Sobol' indices are known analytically. `tests/sobol_saltelli_convergence.py` checks, with 200 replications per sample size, that the estimator's error decreases at the Monte Carlo rate 1/sqrt(Ne) (pre-registered criterion in the script header).
 
 **Requirements:** Python >= 3.8, NumPy
 
 ```
 pip install numpy
 python tests/sobol_saltelli_verification.py
+python tests/sobol_saltelli_convergence.py     # about a minute
 ```
 
 **Expected output (all checks at Ne = 2048):**
@@ -204,6 +207,7 @@ The Node scripts (no dependencies) verify the B-E and FEBS engines directly:
 node tests/be_engine_equivalence.js            # the engine module computes exactly what the B-E Simulator computes
 node tests/be_published_replication.js        # replicates the published UCAV baseline (Table V)
 node tests/febs_engine_equivalence.js          # the engine module computes exactly what the FEBS Simulator computes
+node tests/febs_pipeline_unit.js               # mathematical properties of the FEBS pipeline and IRR (constructed models)
 node tests/febs_be_reduction_equivalence.js    # verifies the FEBS->B-E reduction to machine precision
 node tests/frameq_sigma_regression.js          # FRAME-Q variability-handling regression
 node tests/validate_json.js                    # checks data/*.json against the shared JSON format
