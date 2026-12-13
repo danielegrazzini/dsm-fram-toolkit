@@ -7,6 +7,10 @@ Entries are ordered newest first.
 
 ## [Unreleased]
 ### Added
+- `docs/user-guide.md`: user guide with a worked example on the UCAV case — replicating the published B-E
+  baseline, moving a project between simulators, the FEBS wizard step by step and where each result is
+  read, the FEBS → B-E reduction check, FRAME-Q and its Sobol analysis, reproducibility, troubleshooting.
+  It explains how to run the analyses and does not report FEBS or FRAME-Q results for the UCAV case.
 - `tests/febs_pipeline_unit.js`: 27 unit tests of mathematical properties of the FEBS pipeline (weighted
   norm, dormancy threshold including exact ties, resonance exponent, normalisation), of the single run and
   of the IRR index, on small models built for the purpose — no case-study data.
@@ -28,6 +32,11 @@ Entries are ordered newest first.
   helpers, Latin hypercube sampling, single runs and whole campaigns in every sampling mode give
   identical results with the same seed — plus a negative control; runs in CI.
 ### Changed
+- README *Quick Start*: corrected the loading instructions (no simulator has a "Load Example" button; the
+  FEBS example preloaded in the simulator is the airport case) and linked the user guide.
+- README *Verification*: removed the FRAME-Q result on the UCAV case (A2 as silent multiplier), which
+  belongs to a study in preparation and whose configuration was not stated; the silent-multiplier concept
+  is illustrated with the analytical Ishigami example.
 - `tests/febs_be_reduction_equivalence.js` now uses the two engine modules and the UCAV data in `data/`
   instead of extracting code and data from the HTML files.
 - CI: GitHub Actions components updated to their Node.js 24 versions (`checkout`, `setup-node`,

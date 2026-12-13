@@ -28,10 +28,10 @@ The three simulators form a progressive analytical hierarchy:
 
 1. **Download** any simulator HTML file from `simulators/`
 2. **Open** it in Chrome, Firefox, Edge, or Safari (no server needed)
-3. **Load an example**: click the "Load Example" button to use the preloaded UCAV case
+3. **Load the UCAV case**: **UCAV 2002** in the B-E Simulator; **↑ Import Toolkit** with `data/UCAV_FEBS_full_v1.json` in the FEBS Simulator; **↧ Load UCAV (B&E 2002)** in FRAME-Q
 4. **Run the simulation**: follow the step-by-step wizard
 
-That's it. No Python, no npm, no configuration.
+That's it. No Python, no npm, no configuration. The [user guide](docs/user-guide.md) walks through a complete worked example on the UCAV case, simulator by simulator, and explains where each result is read.
 
 ---
 
@@ -56,7 +56,8 @@ dsm-fram-toolkit/
 │   ├── PROOF_FEBS_extends_Browning-Eppinger.md     # Formal proof (English)
 │   └── PROOF_FEBS_estende_Browning-Eppinger.md     # Formal proof (Italian)
 ├── docs/
-│   └── json-format.md                       # Specification of the shared JSON format
+│   ├── json-format.md                       # Specification of the shared JSON format
+│   └── user-guide.md                        # Worked example on the UCAV case (B-E → FEBS → FRAME-Q)
 ├── engine/
 │   ├── be_engine.js                         # B-E computation engine as a standalone module
 │   └── febs_engine.js                       # FEBS computation engine (norm, threshold, probability, IRR)
@@ -213,7 +214,7 @@ node tests/frameq_sigma_regression.js          # FRAME-Q variability-handling re
 node tests/validate_json.js                    # checks data/*.json against the shared JSON format
 ```
 
-The Ishigami x3 variable (S3 = 0.000, T3 = 0.244) is the canonical mathematical example of the **silent multiplier** phenomenon: a parameter with zero direct effect but dominant interaction effects. The FRAME-Q UCAV analysis identifies A2 ('Create Preliminary Design Architecture') as a silent multiplier with S2 approx 0.000 and T2 = 0.741, confirming that the phenomenon occurs in real process coupling networks.
+The Ishigami x3 variable (S3 = 0.000, T3 = 0.244) is the canonical mathematical example of the **silent multiplier** phenomenon: a parameter with zero direct effect but dominant interaction effects. FRAME-Q is designed to detect parameters that behave in this way in process coupling networks.
 
 ---
 
