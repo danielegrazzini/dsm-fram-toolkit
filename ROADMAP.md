@@ -19,9 +19,9 @@ Status legend: ⬜ planned · 🟨 in progress · ✅ done
 | 9 | 30 Nov 2026 | Same for the FEBS engine (norm, threshold, probability, IRR), with its equivalence test; CI components updated to Node.js 24 | `engine/febs_engine.js`, tests, workflows | `refactor: FEBS engine as standalone module` | ✅ |
 | 10 | 7 Dec 2026 | Unit tests of mathematical properties of the FEBS pipeline and IRR on constructed models (no case-study results: decision of 30 Nov 2026), and a convergence test of the Sobol-Saltelli estimator | `tests/febs_pipeline_unit.js`, `tests/sobol_saltelli_convergence.py` | `tests: FEBS pipeline unit tests and Sobol convergence` | ✅ |
 | 11 | 14 Dec 2026 | User guide with a step-by-step worked example on the UCAV case (B-E → FEBS → FRAME-Q) | `docs/user-guide.md`, `README.md` | `docs: add user guide with UCAV worked example` | ✅ |
-| 12 | 21 Dec 2026 | Paper update: state of the field (quantitative FRAM tools, coupling-specification literature, verifiable DSM tools), role of each coupling aspect, AI usage disclosure with model versions; single long form of the IRR acronym across README, paper and simulators | `paper.md`, `paper.bib`, `README.md`, `simulators/FEBS_Simulator_*.html` | `paper: update state of the field and AI disclosure` | ⬜ |
-| 13 | 4 Jan 2027 | Second release (archived on Zenodo as a new version); self-check against the JOSS review checklist; build the paper PDF with the JOSS action | `CHANGELOG.md`, `CITATION.cff` | `release: v1.1.0` (tag `v1.1.0`) | ⬜ |
-| 14 | 11 Jan 2027 | Submit to the Journal of Open Source Software (repository public since 4 July 2026) | — | — | ⬜ |
+| 12 | 21 Dec 2026 | Paper update: state of the field (quantitative FRAM tools, coupling-specification literature, DSM tools), software design and its trade-offs, role of each coupling component, research impact, AI usage disclosure; single long form of the IRR acronym (*Functional Resonance Risk Index*) across paper, README, user guide and engine — the released simulator files are not modified (decision of 13 Dec 2026) | `paper.md`, `paper.bib`, `README.md`, `docs/user-guide.md`, `engine/febs_engine.js` | `paper: update state of the field and AI disclosure` | ✅ |
+| 13 | 9 Jan 2027 | Second release (archived on Zenodo as a new version); self-check against the JOSS review checklist; build the paper PDF with the JOSS action | `CHANGELOG.md`, `CITATION.cff` | `release: v1.1.0` (tag `v1.1.0`) | ⬜ |
+| 14 | 16 Jan 2027 | Submit to the Journal of Open Source Software (repository public since 4 July 2026) | — | — | ⬜ |
 
 ## Working rules
 

@@ -32,6 +32,15 @@ Entries are ordered newest first.
   helpers, Latin hypercube sampling, single runs and whole campaigns in every sampling mode give
   identical results with the same seed — plus a negative control; runs in CI.
 ### Changed
+- `paper.md`, `paper.bib`: paper revised for JOSS — new *State of the field* (quantitative FRAM tools, coupling
+  under-specification, DSM tools), *Software design* with its trade-offs (single-file simulators and engine modules
+  with bit-exact equivalence tests, versioned fingerprinted files, one JSON format), role of each coupling
+  component, FRAME-6 elicitation, verification suite as it stands, *Research impact statement* and *AI usage
+  disclosure* rewritten; added references (DSM 2025, Hill & Slater 2024, Falegnami et al. 2027, Wynn et al. 2010,
+  Sangal et al. 2005, manuscript in preparation), removed the FRAME-Q working paper.
+- The IRR is called *Functional Resonance Risk Index* everywhere — the name used by the FEBS Simulator and by
+  the DSM 2026 paper — in `paper.md`, `README.md`, `docs/user-guide.md` and a comment of `engine/febs_engine.js`.
+  The released simulator files are unchanged.
 - README *Quick Start*: corrected the loading instructions (no simulator has a "Load Example" button; the
   FEBS example preloaded in the simulator is the airport case) and linked the user guide.
 - README *Verification*: removed the FRAME-Q result on the UCAV case (A2 as silent multiplier), which

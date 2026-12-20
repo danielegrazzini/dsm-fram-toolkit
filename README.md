@@ -17,10 +17,10 @@ The three simulators form a progressive analytical hierarchy:
 | Simulator | Description | Key output |
 |---|---|---|
 | **B-E Simulator** | Full Browning-Eppinger (2002) stochastic process simulation | E[S], sigma[S], P[S], Interface Criticality |
-| **FEBS Simulator** | FRAM-Extended B-E — replaces scalar weights with 6D coupling tensors | Interface Resonance Risk Index (IRR) |
+| **FEBS Simulator** | FRAM-Extended B-E — replaces scalar weights with 6D coupling tensors | Functional Resonance Risk Index (IRR) |
 | **FRAME-Q Simulator** | Network variability propagation + Saltelli (2002) global sensitivity analysis | Rnet, Sobol Si and Ti |
 
-> **Note on the IRR acronym.** The per-activity index produced by the FEBS Simulator is written **IRR**. It appears in the literature under two equivalent long forms: *Interface Resonance Risk Index* (used here and in the extension study) and *Functional Resonance Risk Index* (used in the DSM 2026 conference paper). Both denote the same quantity; the acronym IRR is stable across all project outputs.
+> **Note on the IRR acronym.** The per-activity index produced by the FEBS Simulator is the **Functional Resonance Risk Index (IRR)**, the name used in the simulator and in the DSM 2026 conference paper. Earlier project documents also used the long form *Interface Resonance Risk Index* for the same quantity.
 
 ---
 
@@ -123,7 +123,7 @@ Extends B-E by replacing scalar rework probabilities with six-dimensional coupli
 
 - FRAME-6 structured elicitation panel for all 6 FRAM aspects per active pair
 - Weighted Euclidean norm aggregation of tensor components
-- Interface Resonance Risk Index (IRR) per activity
+- Functional Resonance Risk Index (IRR) per activity
 - Full Monte Carlo simulation with empirical rework frequency tracking
 - Export tensor M in shared JSON format for FRAME-Q import
 - Preloaded UCAV case with full tensor M
