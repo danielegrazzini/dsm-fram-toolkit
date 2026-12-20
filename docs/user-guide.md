@@ -119,10 +119,8 @@ exponent β → normalisation to Pbase) and then runs the B-E process model.
    E[C], σ_C, the skewness, the number of runs, the threshold **θ**, the number
    of **active pairs** and the number of activities with **IRR > 0**. The tabs
    below show:
-   - **IRR** — the Interface Resonance Risk index of each activity, with the
-     export buttons (in v6.0.2 the panel title still reads "Functional
-     Resonance Risk Index": it is the same index, and the label will be aligned
-     in the next version of the simulator);
+   - **IRR** — the Functional Resonance Risk Index of each activity, with the
+     export buttons;
    - **Schedule** and **Cost** — the distributions of duration and cost;
    - **Sensitivity** — after **▶▶ Sensitivity 9 scenarios**, the results for
      p ∈ {50, 75, 90} combined with β ∈ {1.2, 1.5, 2.0}, each scenario with half
