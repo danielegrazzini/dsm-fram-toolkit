@@ -148,7 +148,7 @@
   }
 
   /**
-   * Interface Resonance Risk index of each activity:
+   * Functional Resonance Risk Index of each activity:
    * IRR_i = [sum over active couplings j of S_ij * impact_ij] * IC_i * MLV_i * (1 + freq_i / r).
    */
   function computeIRR(model, S_map, freq_vec, r) {
